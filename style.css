@@ -1,0 +1,386 @@
+html {
+    scroll-behavior: smooth;
+}
+
+button, input, select, .task-item {
+    transition: 0.25s ease;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #121212;
+    color: #e0e0e0;
+    display: flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #1a1a1a;
+    padding: 25px 20px;
+    position: fixed;
+    left: 0;
+    top: 0;
+}
+
+.logo {
+    font-size: 22px;
+    color: #4d8bff;
+    margin-bottom: 30px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    padding: 12px 10px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    position: relative;
+}
+
+.sidebar li:hover {
+    background: #262626;
+    transform: translateX(4px);
+}
+
+
+.sidebar .active {
+    background: #4d8bff;
+    color: white;
+}
+
+/* MAIN CONTENT */
+.main {
+    margin-left: 220px;
+    padding: 30px;
+    width: calc(100% - 220px);
+}
+
+.header h2 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.header p {
+    color: #aaaaaa;
+    margin-bottom: 20px;
+}
+
+/* CONTROLS (search + sort + stats) */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 10px;
+}
+
+.controls input,
+.controls select {
+    padding: 10px 12px;
+    background: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 6px;
+    color: #eee;
+}
+
+.stats {
+    display: flex;
+    gap: 15px;
+}
+
+/* ADD TASK SECTION */
+.add-task {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.add-task input,
+.add-task select {
+    flex: 1;
+    padding: 12px;
+    background: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 6px;
+    color: #e0e0e0;
+}
+
+#addTaskBtn {
+    padding: 12px 20px;
+    background: #4d8bff;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#addTaskBtn:hover {
+    background: #3c73d9;
+}
+
+/* TASK LIST */
+#taskList {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.task-item {
+    background: #1e1e1e;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 6px solid #4d8bff;
+    transition: 0.3s;
+}
+
+.task-item.completed {
+    opacity: 0.6;
+    text-decoration: line-through;
+}
+
+.high { border-color: #ff4d4d; }
+.medium { border-color: #f1c40f; }
+.low { border-color: #2ecc71; }
+
+.task-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.task-buttons button {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.complete-btn { background: #27ae60; color: white; }
+.edit-btn { background: #00a8ff; color: white; }
+.delete-btn { background: #ff4d4d; color: white; }
+
+/* AI BOX */
+.ai-box {
+    background: #1e1e1e;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.ai-box, .task-item {
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.25);
+}
+
+
+.ai-btn {
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #4d8bff, #6da8ff);
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 0 12px rgba(77, 139, 255, 0.5);
+}
+
+.ai-btn:hover {
+    box-shadow: 0 0 18px rgba(77, 139, 255, 0.8);
+}
+
+.ai-output {
+    background: #262626;
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 8px;
+    min-height: 40px;
+    color: #ddd;
+    line-height: 1.6;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 800px) {
+    .sidebar {
+        width: 180px;
+    }
+
+    .main {
+        margin-left: 180px;
+        width: calc(100% - 180px);
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .add-task {
+        flex-direction: column;
+    }
+}
+
+.task-item:hover {
+    background: #252525;
+    transform: scale(1.02);
+    box-shadow: 0px 3px 10px rgba(0,0,0,0.4);
+}
+
+.ai-output {
+    animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.task-buttons button:hover {
+    transform: scale(1.1);
+    opacity: 0.85;
+}
+
+@media (max-width: 1024px) {
+    .controls {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .stats {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+
+    /* Sidebar becomes top bar */
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .sidebar ul {
+        display: flex;
+        gap: 15px;
+    }
+
+    .sidebar li {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    /* Main content */
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+    /* Controls stack */
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .controls input,
+    .controls select {
+        width: 100%;
+    }
+
+    /* Add task section stacks */
+    .add-task {
+        flex-direction: column;
+    }
+
+    .add-task input,
+    .add-task select,
+    #addTaskBtn {
+        width: 100%;
+    }
+
+    /* Task buttons aligned for mobile */
+    .task-buttons {
+        gap: 5px;
+    }
+
+    .task-buttons button {
+        padding: 8px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .header h2 {
+        font-size: 22px;
+    }
+
+    .header p {
+        font-size: 13px;
+    }
+
+    .task-item {
+        padding: 12px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .task-buttons {
+        margin-top: 10px;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .stats {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .ai-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .ai-output {
+        font-size: 14px;
+        padding: 12px;
+    }
+}
+
+

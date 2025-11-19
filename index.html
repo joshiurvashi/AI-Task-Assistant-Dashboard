@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Task Assistant Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h1 class="logo">AI Dashboard</h1>
+        <nav>
+            <ul>
+                <li class="active">Tasks</li>
+                <li>AI Assistant</li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <header class="header">
+            <h2>AI Task Assistant</h2>
+            <p>Manage tasks smartly with AI-powered suggestions.</p>
+        </header>
+
+        <!-- Controls -->
+        <section class="controls">
+            <input type="text" id="searchInput" placeholder="Search tasks...">
+
+            <select id="sortSelect">
+                <option value="none">Sort by Priority</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+            </select>
+
+            <div class="stats">
+                <span id="totalTasks">Total: 0</span>
+                <span id="completedTasks">Completed: 0</span>
+                <span id="pendingTasks">Pending: 0</span>
+            </div>
+        </section>
+
+        <!-- Add Task -->
+        <section class="add-task">
+            <input type="text" id="taskInput" placeholder="Enter task...">
+            <select id="priorityInput">
+                <option value="Low">Low Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="High">High Priority</option>
+            </select>
+            <button id="addTaskBtn">Add Task</button>
+        </section>
+
+        <!-- Task List -->
+        <section>
+            <h3>Your Tasks</h3>
+            <ul id="taskList"></ul>
+        </section>
+
+        <!-- AI Assistant -->
+        <section class="ai-box">
+            <h3>AI Assistant</h3>
+            <button id="aiSummaryBtn" class="ai-btn">Generate Summary</button>
+            <div id="aiOutput" class="ai-output"></div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script src="ai.js"></script>
+
+</body>
+</html>
